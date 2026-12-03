@@ -11,7 +11,9 @@
         />
         
         <!-- Кнопка поверх картинки -->
-        <button class="btn-red top-bar__button">Записаться</button>
+        <a href="#feedback-form" class="btn-red top-bar__button">
+        Записаться
+      </a>
       </div>
     </div>
   </div>

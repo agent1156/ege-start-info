@@ -1,4 +1,7 @@
 <template>
+   <TasksBreadcrumbs 
+    :current-title="tasks.length > 0 ? `Задание №${tasks[0].taskNumber}` : 'Загрузка...'" 
+  />
   <div class="tasks-page">
     <div class="container">
       

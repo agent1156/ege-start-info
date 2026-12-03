@@ -27,7 +27,7 @@
           :aria-label="`Задание ${t.number}: ${t.topic}. ${t.max_score} ${scoreWord(t.max_score)}`"
         >
           <div class="card__top">
-            <div class="card__num">{{ String(t.number).padStart(2, '0') }}</div>
+            <div class="card__num">{{ String(t.title).padStart(2, '0') }}</div>
             <div class="card__score" :class="`s-${t.max_score}`">
               <strong>{{ t.max_score }}</strong>{{ scoreWord(t.max_score) }}
             </div>

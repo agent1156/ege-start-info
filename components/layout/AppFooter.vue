@@ -29,7 +29,7 @@
         <div class="footer__col">
           <h4 class="footer__title">Обучение</h4>
           <ul class="footer__list">
-            <li><NuxtLink to="/ege" class="footer__link">Курсы ЕГЭ</NuxtLink></li>
+            <li><NuxtLink to="/tasks" class="footer__link">Курсы ЕГЭ</NuxtLink></li>
             <li><NuxtLink to="/oge" class="footer__link">Курсы ОГЭ</NuxtLink></li>
             <li><NuxtLink to="/olympiads" class="footer__link">Олимпиады</NuxtLink></li>
             <li><NuxtLink to="/medcollege" class="footer__link">Медколледж</NuxtLink></li>
@@ -75,7 +75,7 @@ const scrollToTop = () => {
 <style scoped lang="scss">
 @import '~/assets/styles/variables';
 /* Переменные ($color-blue, $font-heading) у вас уже должны работать глобально */
-
+$color-blue: #2563eb;
 .footer {
   background-color: #2b2b2b;
   color: #ffffff;

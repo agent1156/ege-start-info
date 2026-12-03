@@ -11,7 +11,7 @@
       <!-- Меню и кнопка справа -->
       <div class="dark-panel">
         <nav class="dark-panel__links">
-          <NuxtLink to="/ege">Курсы ЕГЭ</NuxtLink>
+          <NuxtLink to="/tasks">Курсы ЕГЭ</NuxtLink>
           <NuxtLink to="/oge">ОГЭ</NuxtLink>
           <NuxtLink to="/olympiads">олимпиады</NuxtLink>
           <NuxtLink to="/medcollege">Медколледж</NuxtLink>

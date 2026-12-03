@@ -13,10 +13,10 @@
 
         <!-- Центральная колонка: Навигация -->
         <nav class="main-bar__center">
-          <NuxtLink to="/ege">Курсы ЕГЭ</NuxtLink>
-          <NuxtLink to="/oge">ОГЭ</NuxtLink>
-          <NuxtLink to="/olympiads">олимпиады</NuxtLink>
-          <NuxtLink to="/medcollege">Методички</NuxtLink>
+          <NuxtLink to="/tasks/">Задачи ЕГЭ</NuxtLink>
+          <!-- <NuxtLink to="#">Задачи ОГЭ</NuxtLink> -->
+          <!-- <NuxtLink to="/olympiads">олимпиады</NuxtLink> -->
+          <NuxtLink to="/classes/">Методички школьная</NuxtLink>
         </nav>
 
         <!-- Правая колонка: Кнопка Войти -->

@@ -13,7 +13,7 @@
             и получите бесплатную консультацию<br>по подготовке к ЕГЭ по информатике
           </p>
 
-          <form @submit.prevent="submitForm" class="contact-form__form">
+          <form @submit.prevent="submitForm" class="contact-form__form" id="feedback-form">
             
             <!-- Поле Имя -->
             <div class="input-group">
