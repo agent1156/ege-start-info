@@ -7,7 +7,7 @@
       </div>
       <div class="top-bar__right">
         <!-- Если картинки нет, этот блок можно заменить на <div class="avatar-placeholder">ВТ</div> -->
-        <img src="/images/teacher-small.png" alt="Виталий Течиев" class="top-bar__teacher" />
+        <img src="/images/teacher-small.jpg" alt="Виталий Течиев" class="top-bar__teacher" />
         
         <!-- Обновленная кнопка "Записаться" -->
         <button class="btn-red">Записаться</button>
