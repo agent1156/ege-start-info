@@ -203,7 +203,7 @@ const getGroupsForDay = (date: Date) => {
 .container {
   max-width: 1170px;
   margin: 0 auto;
-  #padding: 0 20px;
+  padding: 0 20px;
 }
 
 /* ===== КАРТОЧКА КАЛЕНДАРЯ ===== */
