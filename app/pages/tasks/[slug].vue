@@ -1,12 +1,15 @@
 <template>
-   <TasksBreadcrumbs 
+  <!-- Защита: если tasks пуст, показываем Загрузку -->
+  <TasksBreadcrumbs 
     :current-title="tasks.length > 0 ? `Задание №${tasks[0].taskNumber}` : 'Загрузка...'" 
   />
+  
   <div class="tasks-page">
     <div class="container">
       
       <NuxtLink to="/tasks" class="back-link">← Назад ко всем заданиям</NuxtLink>
 
+      <!-- Заголовок показываем только если задачи загрузились -->
       <header v-if="tasks.length > 0" class="task-page-header">
         <h1>Задание №{{ tasks[0].taskNumber }}</h1>
         <p>{{ tasks[0].taskTopic }}</p>
@@ -46,7 +49,7 @@ const route = useRoute()
 const config = useRuntimeConfig()
 const slug = computed(() => route.params.slug)
 
-// Состояние фильтров (ДОБАВИЛИ type и difficulty)
+// Состояние фильтров
 const activeFilters = ref({
   year: '',
   type: '',
@@ -59,10 +62,14 @@ const handleApplyFilters = (newFilters: any) => {
 
 // Формируем URL
 const apiUrl = computed(() => {
+  // Используем apiBase и добавляем путь к API
   let url = `${config.public.apiBase}/api/tasks/?task_slug=${slug.value}`
+  
+  // Добавляем фильтры, если они выбраны
   if (activeFilters.value.year) url += `&year=${activeFilters.value.year}`
   if (activeFilters.value.type) url += `&type=${activeFilters.value.type}`
   if (activeFilters.value.difficulty) url += `&difficulty=${activeFilters.value.difficulty}`
+  
   return url
 })
 
@@ -74,12 +81,12 @@ const tasks = computed(() => {
   if (!data.value) return []
   const rawTasks = Array.isArray(data.value) ? data.value : (data.value.results || [])
   
+  // Берем поля из вашего API (согласно скриншоту лога)
   return rawTasks.map((t: any) => ({
     id: t.id,
     externalId: t.external_id,
-    taskNumber: t.task_number,
-    taskTopic: t.task_topic,
-    // ВАЖНО: берем тип из API (t.type_name), а не хардкодим 'ЕГЭ'
+    taskNumber: t.task_number, 
+    taskTopic: t.topic, // В логе было 'topic', а не 'task_topic'
     examType: t.type_name || '—', 
     year: t.year,
     difficulty: t.difficulty_name || 'Средний', 

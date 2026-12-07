@@ -9,8 +9,8 @@
       
       <div class="bento-grid">
         
-        <!-- Карточка 1: ЕГЭ (закомментировано)
-        <NuxtLink to="/ege" class="bento-card bento-card--ege">
+        <!-- Карточка 1: ЕГЭ -->
+        <NuxtLink :to="{ path: '/ege' }" no-prefetch class="bento-card bento-card--ege">
           <span class="bento-card__number">01</span>
           <div class="bento-card__top">
             <span class="bento-card__tag tag-ege">ЕГЭ</span>
@@ -25,10 +25,9 @@
             </div>
           </div>
         </NuxtLink>
-        -->
 
-        <!-- Карточка 2: ОГЭ (закомментировано)
-        <NuxtLink to="/oge" class="bento-card bento-card--oge">
+        <!-- Карточка 2: ОГЭ -->
+        <NuxtLink :to="{ path: '/' }" no-prefetch class="bento-card bento-card--oge">
           <span class="bento-card__number">02</span>
           <div class="bento-card__top">
             <span class="bento-card__tag tag-oge">ОГЭ</span>
@@ -43,10 +42,9 @@
             </div>
           </div>
         </NuxtLink>
-        -->
 
-        <!-- Карточка 3: ПРОГА (закомментировано)
-        <NuxtLink to="/proga" class="bento-card bento-card--proga bento-card--wide">
+        <!-- Карточка 3: ПРОГА -->
+        <NuxtLink :to="{ path: '/' }" no-prefetch class="bento-card bento-card--proga bento-card--wide">
           <span class="bento-card__number">03</span>
           <div class="bento-card__top">
             <span class="bento-card__tag tag-proga">ПРОГРА</span>
@@ -61,7 +59,6 @@
             </div>
           </div>
         </NuxtLink>
-        -->
 
       </div>
     </div>
