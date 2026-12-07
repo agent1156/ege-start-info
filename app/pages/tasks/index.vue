@@ -79,7 +79,9 @@ interface TaskNumber {
 const { data: tasks, pending, error } = await useFetch<TaskNumber[]>(
   `${config.public.apiBase}/api/task-numbers/`
 )
-
+console.log('URL API:', `${config.public.apiBase}/api/task-numbers/`)
+console.log('ДАННЫЕ ОТ API:', tasks.value)
+console.log('ОШИБКА:', error.value)
 // 5. Функция для склонения слова "балл"
 const scoreWord = (n: number) => {
   const mod10 = n % 10

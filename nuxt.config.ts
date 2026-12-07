@@ -15,7 +15,7 @@ export default defineNuxtConfig({
   // ДОБАВЛЯЕМ БЛОК С НАСТРОЙКАМИ API
   runtimeConfig: {
     public: {
-      apiBase: 'http://127.0.0.1:8000', // Адрес вашего Django сервера
+      apiBase: 'http://111.88.115.235'  // Адрес вашего Django сервера
     },
   },
 })
