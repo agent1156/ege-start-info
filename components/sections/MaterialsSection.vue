@@ -9,7 +9,7 @@
       
       <div class="bento-grid">
         
-        <!-- Карточка 1: ЕГЭ -->
+        <!-- Карточка 1: ЕГЭ (закомментировано)
         <NuxtLink to="/ege" class="bento-card bento-card--ege">
           <span class="bento-card__number">01</span>
           <div class="bento-card__top">
@@ -25,8 +25,9 @@
             </div>
           </div>
         </NuxtLink>
+        -->
 
-        <!-- Карточка 2: ОГЭ -->
+        <!-- Карточка 2: ОГЭ (закомментировано)
         <NuxtLink to="/oge" class="bento-card bento-card--oge">
           <span class="bento-card__number">02</span>
           <div class="bento-card__top">
@@ -42,8 +43,9 @@
             </div>
           </div>
         </NuxtLink>
+        -->
 
-        <!-- Карточка 3: ПРОГА (широкая) -->
+        <!-- Карточка 3: ПРОГА (закомментировано)
         <NuxtLink to="/proga" class="bento-card bento-card--proga bento-card--wide">
           <span class="bento-card__number">03</span>
           <div class="bento-card__top">
@@ -59,6 +61,7 @@
             </div>
           </div>
         </NuxtLink>
+        -->
 
       </div>
     </div>
