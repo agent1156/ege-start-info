@@ -93,7 +93,7 @@ const submitForm = async () => {
   
   try {
     // Отправляем POST-запрос на Django API
-    await $fetch('http://127.0.0.1:8000/api/contact/', {
+    await $fetch('/api/contact/', {
       method: 'POST',
       body: {
         name: form.value.name,
