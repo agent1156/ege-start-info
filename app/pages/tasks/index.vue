@@ -13,6 +13,7 @@
         Загрузка данных с сервера...
       </div>
       
+      <!-- Проверяем error.value, чтобы не было падения на сервере -->
       <div v-else-if="error" class="state state--error">
         Ошибка загрузки. Проверьте, запущен ли Django на порту 8000.
       </div>
@@ -27,9 +28,9 @@
           :aria-label="`Задание ${t.number}: ${t.topic}. ${t.max_score} ${scoreWord(t.max_score)}`"
         >
           <div class="card__top">
-            <div class="card__num">{{ String(t.title).padStart(2, '0') }}</div>
+            <div class="card__num">{{ String(t.title || t.number).padStart(2, '0') }}</div>
             <div class="card__score" :class="`s-${t.max_score}`">
-              <strong>{{ t.max_score }}</strong>{{ scoreWord(t.max_score) }}
+              <strong>{{ t.max_score || 0 }}</strong>{{ scoreWord(t.max_score || 0) }}
             </div>
           </div>
           <div class="card__topic">{{ t.topic }}</div>
@@ -56,7 +57,6 @@
 </template>
 
 <script setup lang="ts">
-// 1. SEO для страницы
 useHead({
   title: 'Задания ЕГЭ по информатике — 27 заданий',
   meta: [
@@ -64,26 +64,22 @@ useHead({
   ]
 })
 
-// 2. Получаем настройки API
 const config = useRuntimeConfig()
 
-// 3. Интерфейс, описывающий ответ от Django
 interface TaskNumber {
   number: number
   topic: string
   max_score: number
   slug: string
+  title?: string
 }
 
-// 4. Загружаем данные с бэкенда
 const { data: tasks, pending, error } = await useFetch<TaskNumber[]>(
   `${config.public.apiBase}/task-numbers/`
 )
-console.log('URL API:', `${config.public.apiBase}/api/task-numbers/`)
-console.log('ДАННЫЕ ОТ API:', tasks.value)
-console.log('ОШИБКА:', error.value)
-// 5. Функция для склонения слова "балл"
-const scoreWord = (n: number) => {
+
+const scoreWord = (n: number | undefined | null) => {
+  if (!n) return 'баллов'
   const mod10 = n % 10
   const mod100 = n % 100
   if (mod10 === 1 && mod100 !== 11) return 'балл'
@@ -99,9 +95,6 @@ useSeoMeta({
 </script>
 
 <style scoped>
-/* =========================================
-   ПЕРЕМЕННЫЕ И ОБЩИЕ СТИЛИ (Белая тема)
-   ========================================= */
 .page {
   --bg: #ffffff;
   --card: #ffffff;
@@ -246,7 +239,6 @@ useSeoMeta({
   white-space: nowrap;
 }
 
-/* Цвета баллов */
 .card__score.s-1 { color: #94a3b8; }
 .card__score.s-2 { color: #10b981; }
 .card__score.s-3 { color: #f59e0b; }
