@@ -31,9 +31,16 @@ export default defineNuxtConfig({
   sitemap: {
     urls: async () => {
       try {
-        // Используем переменную API_URL
-        const response = await $fetch<any[]>(`${API_URL}/api/task-numbers/`)
-        return response.map((task) => ({
+        // Используем fetch вместо $fetch
+        const response = await fetch(`${API_URL}/api/task-numbers/`)
+        
+        if (!response.ok) {
+          throw new Error(`Ошибка HTTP: ${response.status}`)
+        }
+
+        const data = await response.json()
+        
+        return data.map((task: any) => ({
           loc: `/tasks/${task.slug}`,
           changefreq: 'weekly',
           priority: 0.8
@@ -54,7 +61,6 @@ export default defineNuxtConfig({
   // НАСТРОЙКИ API ДЛЯ ФРОНТЕНДА
   runtimeConfig: {
     public: {
-      // Здесь мы тоже можем использовать API_URL, чтобы фронтенд на сервере стучался в 127.0.0.1, а в браузере - во внешний IP
       apiBase: process.env.NODE_ENV === 'production' ? '/api' : 'http://111.88.115.235'
     },
   },
