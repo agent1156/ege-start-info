@@ -31,20 +31,36 @@ export default defineNuxtConfig({
   sitemap: {
     urls: async () => {
       try {
-        // Используем fetch вместо $fetch
-        const response = await fetch(`${API_URL}/api/task-numbers/`)
-        
-        if (!response.ok) {
-          throw new Error(`Ошибка HTTP: ${response.status}`)
+        // 1. Запрашиваем задачи
+        const tasksResponse = await fetch(`${API_URL}/api/task-numbers/`)
+        let taskUrls = []
+        if (tasksResponse.ok) {
+          const tasks = await tasksResponse.json()
+          taskUrls = tasks.map((task: any) => ({
+            loc: `/tasks/${task.slug}`,
+            changefreq: 'weekly',
+            priority: 0.8
+          }))
         }
 
-        const data = await response.json()
-        
-        return data.map((task: any) => ({
-          loc: `/tasks/${task.slug}`,
-          changefreq: 'weekly',
-          priority: 0.8
-        }))
+        // 2. Запрашиваем новости
+        const newsResponse = await fetch(`${API_URL}/api/news/`)
+        let newsUrls = []
+        if (newsResponse.ok) {
+          const news = await newsResponse.json()
+          // Если API возвращает объект с массивом (например, { results: [...] })
+          const newsArray = Array.isArray(news) ? news : (news.results || [])
+          
+          newsUrls = newsArray.map((item: any) => ({
+            loc: `/news/${item.slug}`, // Проверьте, что у новости есть поле slug
+            changefreq: 'monthly',
+            priority: 0.6
+          }))
+        }
+
+        // Объединяем задачи и новости
+        return [...taskUrls, ...newsUrls]
+
       } catch (error) {
         console.error('ОШИБКА SITEMAP:', error)
         return []
