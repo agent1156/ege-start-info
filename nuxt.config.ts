@@ -1,5 +1,10 @@
 import { fileURLToPath } from 'node:url'
 
+// 1. Выносим адрес API наверх (до defineNuxtConfig)
+const API_URL = process.env.NODE_ENV === 'production' 
+  ? 'http://127.0.0.1:8000' 
+  : 'http://111.88.115.235'
+
 export default defineNuxtConfig({
   modules: [
     '@nuxt/image', 
@@ -22,22 +27,20 @@ export default defineNuxtConfig({
     defaultLocale: 'ru',
   },
 
-  // --- ГЕНЕРАЦИЯ SITEMAP (ДИНАМИЧЕСКИЕ СТРАНИЦЫ) ---
+  // --- ГЕНЕРАЦИЯ SITEMAP ---
   sitemap: {
     urls: async () => {
       try {
-        // 1. Запрашиваем у Django список всех номеров заданий
-        const response = await $fetch<any[]>('http://111.88.115.235/api/task-numbers/')
-        
-        // 2. Формируем пути для карты сайта
+        // Используем переменную API_URL
+        const response = await $fetch<any[]>(`${API_URL}/api/task-numbers/`)
         return response.map((task) => ({
-          loc: `/tasks/${task.slug}`, // Ссылка на конкретную задачу
+          loc: `/tasks/${task.slug}`,
           changefreq: 'weekly',
           priority: 0.8
         }))
       } catch (error) {
-        console.error('Ошибка при генерации sitemap:', error)
-        return [] // Если API упал, отдаем пустой массив
+        console.error('ОШИБКА SITEMAP:', error)
+        return []
       }
     }
   },
@@ -48,10 +51,11 @@ export default defineNuxtConfig({
     '/api/**': { robots: 'noindex, nofollow' },
   },
 
-  // НАСТРОЙКИ API
+  // НАСТРОЙКИ API ДЛЯ ФРОНТЕНДА
   runtimeConfig: {
     public: {
-      apiBase: 'http://111.88.115.235'
+      // Здесь мы тоже можем использовать API_URL, чтобы фронтенд на сервере стучался в 127.0.0.1, а в браузере - во внешний IP
+      apiBase: process.env.NODE_ENV === 'production' ? '/api' : 'http://111.88.115.235'
     },
   },
 })
