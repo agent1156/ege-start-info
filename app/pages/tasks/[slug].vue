@@ -96,6 +96,13 @@ const tasks = computed(() => {
     attachment: t.attachment
   }))
 })
+
+useSeoMeta({
+  title: () => tasks.value.length > 0 ? `Задание №${tasks.value[0].taskNumber} — ${tasks.value[0].taskTopic}` : 'Задание ЕГЭ',
+  description: () => tasks.value.length > 0 ? `Задание №${tasks.value[0].taskNumber} ЕГЭ по информатике на тему: ${tasks.value[0].taskTopic}. Условие, решение и ответ.` : '',
+  ogTitle: () => tasks.value.length > 0 ? `Задание №${tasks.value[0].taskNumber} | IT START` : 'IT START',
+  ogDescription: () => tasks.value.length > 0 ? `Тема: ${tasks.value[0].taskTopic}` : '',
+})
 </script>
 
 <style scoped lang="scss">

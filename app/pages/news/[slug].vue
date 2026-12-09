@@ -48,6 +48,14 @@ defineProps<{
     paragraphs: string[]
   }
 }>()
+// --- НАСТРОЙКА SEO ---
+useSeoMeta({
+  title: () => props.article ? `${props.article.title} | IT START` : 'Новость | IT START',
+  description: () => props.article ? props.article.paragraphs[0]?.slice(0, 150) : 'Читайте последние новости IT START.',
+  ogTitle: () => props.article ? props.article.title : '',
+  ogDescription: () => props.article ? props.article.paragraphs[0]?.slice(0, 150) : '',
+  ogImage: () => props.article?.image || 'http://111.88.115.235/images/og-preview.jpg',
+})
 </script>
 
 <style scoped lang="scss">

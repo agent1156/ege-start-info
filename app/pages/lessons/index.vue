@@ -92,6 +92,14 @@ interface LessonPlan {
 const { data: lessons, pending, error } = await useFetch<LessonPlan[]>(
   `${config.public.apiBase}/api/lessons/`
 )
+
+// --- НАСТРОЙКА SEO ---
+useSeoMeta({
+  title: 'Планы уроков по информатике — подготовка к ЕГЭ',
+  description: 'Структурированная программа обучения по информатике: от основ алгоритмизации до сложных задач на программирование. Все планы уроков для подготовки к ЕГЭ.',
+  ogTitle: 'Планы уроков по информатике',
+  ogDescription: 'Пошаговая программа подготовки к ЕГЭ по информатике.',
+})
 </script>
 
 <style scoped>

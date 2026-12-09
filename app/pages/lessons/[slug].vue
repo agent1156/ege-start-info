@@ -150,6 +150,11 @@ const { data: lesson, pending, error } = await useFetch<LessonPlan>(
 const { data: cls } = await useFetch<any>(
   `${config.public.apiBase}/api/classes/${classSlug}/`
 )
+useSeoMeta({
+  title: () => lesson.value ? `${lesson.value.title} — План урока | IT START` : 'План урока',
+  description: () => lesson.value ? `${lesson.value.description}` : '',
+  ogTitle: () => lesson.value ? lesson.value.title : '',
+})
 </script>
 
 <style scoped>
