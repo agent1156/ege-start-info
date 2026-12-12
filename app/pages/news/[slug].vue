@@ -19,7 +19,6 @@
 
     <!-- Основной текст -->
     <div class="article__content">
-      <!-- В реальности здесь будет v-html, если текст приходит с тегами из базы -->
       <p v-for="(paragraph, index) in article.paragraphs" :key="index">
         {{ paragraph }}
       </p>
@@ -37,8 +36,8 @@
 </template>
 
 <script setup lang="ts">
-// Принимаем объект статьи
-defineProps<{
+// ВАЖНО: присваиваем результат defineProps в переменную props
+const props = defineProps<{
   article: {
     category: string
     title: string
@@ -48,6 +47,7 @@ defineProps<{
     paragraphs: string[]
   }
 }>()
+
 // --- НАСТРОЙКА SEO ---
 useSeoMeta({
   title: () => props.article ? `${props.article.title} | IT START` : 'Новость | IT START',
@@ -55,10 +55,42 @@ useSeoMeta({
   ogTitle: () => props.article ? props.article.title : '',
   ogDescription: () => props.article ? props.article.paragraphs[0]?.slice(0, 150) : '',
   ogImage: () => props.article?.image || 'http://111.88.115.235/images/og-preview.jpg',
+  ogType: 'article',
+  articlePublishedTime: () => props.article?.date,
+  articleAuthor: () => props.article?.author ? [props.article.author] : [],
+})
+
+// --- МИКРОРАЗМЕТКА SCHEMA.ORG (JSON-LD) ---
+useHead({
+  script: [
+    {
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "NewsArticle",
+        "headline": props.article?.title,
+        "image": [props.article?.image],
+        "datePublished": props.article?.date,
+        "author": {
+          "@type": "Person",
+          "name": props.article?.author
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "IT START",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "http://111.88.115.235/images/logo.png"
+          }
+        }
+      })
+    }
+  ]
 })
 </script>
 
 <style scoped lang="scss">
+/* ... ВАШИ СТИЛИ ОСТАЮТСЯ БЕЗ ИЗМЕНЕНИЙ ... */
 @import '~/assets/styles/variables';
 
 .article {
@@ -74,11 +106,7 @@ useSeoMeta({
     padding: 24px 20px;
   }
 
-  /* Шапка */
-  &__header {
-    margin-bottom: 30px;
-  }
-
+  &__header { margin-bottom: 30px; }
   &__category {
     display: inline-block;
     font-family: $font-heading;
@@ -91,7 +119,6 @@ useSeoMeta({
     margin-bottom: 16px;
     text-transform: uppercase;
   }
-
   &__title {
     font-family: $font-heading;
     font-size: 36px;
@@ -104,7 +131,6 @@ useSeoMeta({
       font-size: 28px;
     }
   }
-
   &__meta {
     display: flex;
     gap: 20px;
@@ -112,8 +138,6 @@ useSeoMeta({
     font-size: 13px;
     color: #94a3b8;
   }
-
-  /* Обложка */
   &__cover {
     margin-bottom: 40px;
     border-radius: 8px;
@@ -127,8 +151,6 @@ useSeoMeta({
       object-fit: cover;
     }
   }
-
-  /* Текст */
   &__content {
     font-family: $font-text;
     font-size: 17px;
@@ -138,14 +160,9 @@ useSeoMeta({
     p {
       margin-bottom: 24px;
       text-align: justify;
-
-      &:last-child {
-        margin-bottom: 0;
-      }
+      &:last-child { margin-bottom: 0; }
     }
   }
-
-  /* Подвал */
   &__footer {
     margin-top: 50px;
     padding-top: 24px;
@@ -153,7 +170,6 @@ useSeoMeta({
   }
 }
 
-/* Кнопка назад */
 .btn-back {
   display: inline-flex;
   align-items: center;

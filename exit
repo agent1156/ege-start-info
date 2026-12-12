@@ -1,0 +1,145 @@
+[1mdiff --git a/app/pages/news/[slug].vue b/app/pages/news/[slug].vue[m
+[1mindex baa62df..b72bd6e 100644[m
+[1m--- a/app/pages/news/[slug].vue[m
+[1m+++ b/app/pages/news/[slug].vue[m
+[36m@@ -19,7 +19,6 @@[m
+ [m
+     <!-- Основной текст -->[m
+     <div class="article__content">[m
+[31m-      <!-- В реальности здесь будет v-html, если текст приходит с тегами из базы -->[m
+       <p v-for="(paragraph, index) in article.paragraphs" :key="index">[m
+         {{ paragraph }}[m
+       </p>[m
+[36m@@ -37,8 +36,8 @@[m
+ </template>[m
+ [m
+ <script setup lang="ts">[m
+[31m-// Принимаем объект статьи[m
+[31m-defineProps<{[m
+[32m+[m[32m// ВАЖНО: присваиваем результат defineProps в переменную props[m
+[32m+[m[32mconst props = defineProps<{[m
+   article: {[m
+     category: string[m
+     title: string[m
+[36m@@ -48,6 +47,7 @@[m [mdefineProps<{[m
+     paragraphs: string[][m
+   }[m
+ }>()[m
+[32m+[m
+ // --- НАСТРОЙКА SEO ---[m
+ useSeoMeta({[m
+   title: () => props.article ? `${props.article.title} | IT START` : 'Новость | IT START',[m
+[36m@@ -55,10 +55,42 @@[m [museSeoMeta({[m
+   ogTitle: () => props.article ? props.article.title : '',[m
+   ogDescription: () => props.article ? props.article.paragraphs[0]?.slice(0, 150) : '',[m
+   ogImage: () => props.article?.image || 'http://111.88.115.235/images/og-preview.jpg',[m
+[32m+[m[32m  ogType: 'article',[m
+[32m+[m[32m  articlePublishedTime: () => props.article?.date,[m
+[32m+[m[32m  articleAuthor: () => props.article?.author ? [props.article.author] : [],[m
+[32m+[m[32m})[m
+[32m+[m
+[32m+[m[32m// --- МИКРОРАЗМЕТКА SCHEMA.ORG (JSON-LD) ---[m
+[32m+[m[32museHead({[m
+[32m+[m[32m  script: [[m
+[32m+[m[32m    {[m
+[32m+[m[32m      type: 'application/ld+json',[m
+[32m+[m[32m      innerHTML: JSON.stringify({[m
+[32m+[m[32m        "@context": "https://schema.org",[m
+[32m+[m[32m        "@type": "NewsArticle",[m
+[32m+[m[32m        "headline": props.article?.title,[m
+[32m+[m[32m        "image": [props.article?.image],[m
+[32m+[m[32m        "datePublished": props.article?.date,[m
+[32m+[m[32m        "author": {[m
+[32m+[m[32m          "@type": "Person",[m
+[32m+[m[32m          "name": props.article?.author[m
+[32m+[m[32m        },[m
+[32m+[m[32m        "publisher": {[m
+[32m+[m[32m          "@type": "Organization",[m
+[32m+[m[32m          "name": "IT START",[m
+[32m+[m[32m          "logo": {[m
+[32m+[m[32m            "@type": "ImageObject",[m
+[32m+[m[32m            "url": "http://111.88.115.235/images/logo.png"[m
+[32m+[m[32m          }[m
+[32m+[m[32m        }[m
+[32m+[m[32m      })[m
+[32m+[m[32m    }[m
+[32m+[m[32m  ][m
+ })[m
+ </script>[m
+ [m
+ <style scoped lang="scss">[m
+[32m+[m[32m/* ... ВАШИ СТИЛИ ОСТАЮТСЯ БЕЗ ИЗМЕНЕНИЙ ... */[m
+ @import '~/assets/styles/variables';[m
+ [m
+ .article {[m
+[36m@@ -74,11 +106,7 @@[m [museSeoMeta({[m
+     padding: 24px 20px;[m
+   }[m
+ [m
+[31m-  /* Шапка */[m
+[31m-  &__header {[m
+[31m-    margin-bottom: 30px;[m
+[31m-  }[m
+[31m-[m
+[32m+[m[32m  &__header { margin-bottom: 30px; }[m
+   &__category {[m
+     display: inline-block;[m
+     font-family: $font-heading;[m
+[36m@@ -91,7 +119,6 @@[m [museSeoMeta({[m
+     margin-bottom: 16px;[m
+     text-transform: uppercase;[m
+   }[m
+[31m-[m
+   &__title {[m
+     font-family: $font-heading;[m
+     font-size: 36px;[m
+[36m@@ -104,7 +131,6 @@[m [museSeoMeta({[m
+       font-size: 28px;[m
+     }[m
+   }[m
+[31m-[m
+   &__meta {[m
+     display: flex;[m
+     gap: 20px;[m
+[36m@@ -112,8 +138,6 @@[m [museSeoMeta({[m
+     font-size: 13px;[m
+     color: #94a3b8;[m
+   }[m
+[31m-[m
+[31m-  /* Обложка */[m
+   &__cover {[m
+     margin-bottom: 40px;[m
+     border-radius: 8px;[m
+[36m@@ -127,8 +151,6 @@[m [museSeoMeta({[m
+       object-fit: cover;[m
+     }[m
+   }[m
+[31m-[m
+[31m-  /* Текст */[m
+   &__content {[m
+     font-family: $font-text;[m
+     font-size: 17px;[m
+[36m@@ -138,14 +160,9 @@[m [museSeoMeta({[m
+     p {[m
+       margin-bottom: 24px;[m
+       text-align: justify;[m
+[31m-[m
+[31m-      &:last-child {[m
+[31m-        margin-bottom: 0;[m
+[31m-      }[m
+[32m+[m[32m      &:last-child { margin-bottom: 0; }[m
+     }[m
+   }[m
+[31m-[m
+[31m-  /* Подвал */[m
+   &__footer {[m
+     margin-top: 50px;[m
+     padding-top: 24px;[m
+[36m@@ -153,7 +170,6 @@[m [museSeoMeta({[m
+   }[m
+ }[m
+ [m
+[31m-/* Кнопка назад */[m
+ .btn-back {[m
+   display: inline-flex;[m
+   align-items: center;[m
