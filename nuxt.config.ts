@@ -1,19 +1,18 @@
 import { fileURLToPath } from 'node:url'
 
-// 1. Выносим адрес API наверх (до defineNuxtConfig)
-const API_URL = process.env.NODE_ENV === 'production' 
-  ? 'http://127.0.0.1:8000' 
-  : 'http://111.88.115.235'
+// 1. Адрес API для серверных запросов (sitemap, SSR).
+// Django всегда на локальном порту — и в dev, и в production.
+const API_URL = 'http://127.0.0.1:8000'
 
 export default defineNuxtConfig({
   modules: [
-    '@nuxt/image', 
+    '@nuxt/image',
     '@nuxtjs/seo'
   ],
   compatibilityDate: '2026-08-30',
   devtools: { enabled: true },
   css: ['~/assets/styles/main.scss'],
-  
+
   alias: {
     '~': fileURLToPath(new URL('./', import.meta.url)),
     '@': fileURLToPath(new URL('./', import.meta.url))
@@ -31,9 +30,9 @@ export default defineNuxtConfig({
   sitemap: {
     urls: async () => {
       try {
-        // 1. Запрашиваем задачи
+        // 1. Запрашиваем номера заданий ЕГЭ
         const tasksResponse = await fetch(`${API_URL}/api/task-numbers/`)
-        let taskUrls = []
+        let taskUrls: any[] = []
         if (tasksResponse.ok) {
           const tasks = await tasksResponse.json()
           taskUrls = tasks.map((task: any) => ({
@@ -43,23 +42,33 @@ export default defineNuxtConfig({
           }))
         }
 
-        // 2. Запрашиваем новости
+        // 2. Запрашиваем номера заданий ОГЭ
+        const ogeResponse = await fetch(`${API_URL}/api/oge/task-numbers/`)
+        let ogeUrls: any[] = []
+        if (ogeResponse.ok) {
+          const ogeTasks = await ogeResponse.json()
+          ogeUrls = ogeTasks.map((task: any) => ({
+            loc: `/taskoge/${task.slug}`,
+            changefreq: 'weekly',
+            priority: 0.8
+          }))
+        }
+
+        // 3. Запрашиваем новости
         const newsResponse = await fetch(`${API_URL}/api/news/`)
-        let newsUrls = []
+        let newsUrls: any[] = []
         if (newsResponse.ok) {
           const news = await newsResponse.json()
-          // Если API возвращает объект с массивом (например, { results: [...] })
           const newsArray = Array.isArray(news) ? news : (news.results || [])
-          
           newsUrls = newsArray.map((item: any) => ({
-            loc: `/news/${item.slug}`, // Проверьте, что у новости есть поле slug
+            loc: `/news/${item.slug}`,
             changefreq: 'monthly',
             priority: 0.6
           }))
         }
 
-        // Объединяем задачи и новости
-        return [...taskUrls, ...newsUrls]
+        // Объединяем всё
+        return [...taskUrls, ...ogeUrls, ...newsUrls]
 
       } catch (error) {
         console.error('ОШИБКА SITEMAP:', error)
@@ -77,7 +86,11 @@ export default defineNuxtConfig({
   // НАСТРОЙКИ API ДЛЯ ФРОНТЕНДА
   runtimeConfig: {
     public: {
-      apiBase: process.env.NODE_ENV === 'production' ? '/api' : 'http://111.88.115.235'
+      // В production запросы идут на тот же домен через Nginx (/api/...),
+      // В development — напрямую на локальный Django.
+      apiBase: process.env.NODE_ENV === 'production'
+        ? '/api'
+        : 'http://127.0.0.1:8000'
     },
-  },
+  }
 })
