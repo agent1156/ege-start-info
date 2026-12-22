@@ -77,7 +77,7 @@ interface TaskNumber {
 
 // 4. Загружаем данные с бэкенда
 const { data: tasks, pending, error } = await useFetch<TaskNumber[]>(
-  `${config.public.apiBase}/api/task-numbers/`
+  `${config.public.apiBase}/task-numbers/`
 )
 console.log('URL API:', `${config.public.apiBase}/api/task-numbers/`)
 console.log('ДАННЫЕ ОТ API:', tasks.value)
