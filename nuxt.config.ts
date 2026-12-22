@@ -20,8 +20,8 @@ export default defineNuxtConfig({
 
   // --- НАСТРОЙКИ ДЛЯ SEO ---
   site: {
-    url: 'http://111.88.115.235',
-    name: 'IT START',
+    url: 'https://techiev.ru',
+    name: 'Подготовка к ЕГЭ по информатике - Виталий Течиев',
     description: 'Онлайн-платформа для подготовки к ЕГЭ и ОГЭ по информатике.',
     defaultLocale: 'ru',
   },
