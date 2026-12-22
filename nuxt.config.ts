@@ -88,8 +88,9 @@ export default defineNuxtConfig({
     public: {
       // В production запросы идут на тот же домен через Nginx (/api/...),
       // В development — напрямую на локальный Django.
+      // apiBase = '' — потому что в коде страниц уже есть '/api/...'
       apiBase: process.env.NODE_ENV === 'production'
-        ? '/api'
+        ? ''
         : 'http://127.0.0.1:8000'
     },
   }
