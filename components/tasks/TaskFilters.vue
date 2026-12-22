@@ -49,7 +49,7 @@ const localFilters = ref({
 })
 
 // Загружаем доступные фильтры с бэкенда
-const { data: filtersData } = await useFetch(`${config.public.apiBase}/api/filters/`)
+const { data: filtersData } = await useFetch(`${config.public.apiBase}/filters/`)
 
 // Если данные пришли, берем их, иначе ставим пустые массивы (чтобы не было ошибки)
 const options = computed(() => {
