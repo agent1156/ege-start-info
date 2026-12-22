@@ -39,7 +39,7 @@ export const useTaskNumbers = () => {
   const config = useRuntimeConfig()
 
   const { data, error } = useFetch<TaskNumber[]>(
-    `${config.public.apiBase}/api/task-numbers/`,
+    `${config.public.apiBase}/task-numbers/`,
     { default: () => FALLBACK },
   )
 
