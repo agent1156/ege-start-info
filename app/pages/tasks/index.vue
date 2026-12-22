@@ -77,7 +77,7 @@ interface TaskNumber {
 
 // 4. Загружаем данные с бэкенда
 const { data: tasks, pending, error } = await useFetch<TaskNumber[]>(
-  `${config.public.apiBase}/task-numbers/`
+  `${config.public.apiBase}/api/task-numbers/`
 )
 
 // 5. Функция для склонения слова "балл"
