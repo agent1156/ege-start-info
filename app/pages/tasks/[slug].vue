@@ -30,12 +30,10 @@ import { computed } from 'vue'
 import TaskCard from '~/components/tasks/TaskCard.vue'
 
 const route = useRoute()
-const config = useRuntimeConfig()
 
-// SSR — напрямую к Django; клиент — через nginx (/api/...)
-const base = import.meta.server ? 'http://127.0.0.1:8000' : config.public.apiBase
-
-const { data, pending } = await useFetch(`${base}/api/tasks/`, {
+// Один и тот же относительный путь для SSR и клиента.
+// /api/** проксируется в nuxt.config.ts на Django (127.0.0.1:8000).
+const { data, pending } = await useFetch('/api/tasks/', {
   query: { task_slug: route.params.slug },
   key: `task-${route.params.slug}`,
 })
@@ -71,9 +69,49 @@ useSeoMeta({
 <style scoped lang="scss">
 @import '~/assets/styles/variables';
 
-.tasks-page { padding: 40px 0; background: #f8f9fa; min-height: 80vh; }
-.back-link { display: inline-block; margin-bottom: 20px; font-family: $font-heading; font-size: 14px; color: #2563eb; text-decoration: none; }
-.task-page-header { margin-bottom: 30px; h1 { font-family: $font-heading; font-size: 32px; margin: 0 0 8px; color: #0f172a; } p { font-size: 16px; color: #475569; margin: 0; } }
-.tasks-list { display: flex; flex-direction: column; gap: 30px; }
-.empty-state { text-align: center; padding: 40px; background: #fff; border-radius: 8px; color: #666; border: 1px solid #e2e8f0; font-family: $font-text; }
+.tasks-page {
+  padding: 40px 0;
+  background: #f8f9fa;
+  min-height: 80vh;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  font-family: $font-heading;
+  font-size: 14px;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.task-page-header {
+  margin-bottom: 30px;
+  h1 {
+    font-family: $font-heading;
+    font-size: 32px;
+    margin: 0 0 8px;
+    color: #0f172a;
+  }
+  p {
+    font-size: 16px;
+    color: #475569;
+    margin: 0;
+  }
+}
+
+.tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  background: #fff;
+  border-radius: 8px;
+  color: #666;
+  border: 1px solid #e2e8f0;
+  font-family: $font-text;
+}
 </style>
