@@ -32,7 +32,10 @@ import TaskCard from '~/components/tasks/TaskCard.vue'
 const route = useRoute()
 const config = useRuntimeConfig()
 
-const { data, pending } = await useFetch(`${config.public.apiBase}/api/tasks/`, {
+// SSR — напрямую к Django; клиент — через nginx (/api/...)
+const base = import.meta.server ? 'http://127.0.0.1:8000' : config.public.apiBase
+
+const { data, pending } = await useFetch(`${base}/api/tasks/`, {
   query: { task_slug: route.params.slug },
   key: `task-${route.params.slug}`,
 })
