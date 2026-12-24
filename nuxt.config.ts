@@ -1,7 +1,6 @@
 import { fileURLToPath } from 'node:url'
 
-// 1. Адрес API для серверных запросов (sitemap, SSR).
-// Django всегда на локальном порту — и в dev, и в production.
+// Адрес API для серверных запросов (sitemap, SSR)
 const API_URL = 'http://127.0.0.1:8000'
 
 export default defineNuxtConfig({
@@ -30,7 +29,6 @@ export default defineNuxtConfig({
   sitemap: {
     urls: async () => {
       try {
-        // 1. Запрашиваем номера заданий ЕГЭ
         const tasksResponse = await fetch(`${API_URL}/api/task-numbers/`)
         let taskUrls: any[] = []
         if (tasksResponse.ok) {
@@ -42,7 +40,6 @@ export default defineNuxtConfig({
           }))
         }
 
-        // 2. Запрашиваем номера заданий ОГЭ
         const ogeResponse = await fetch(`${API_URL}/api/oge/task-numbers/`)
         let ogeUrls: any[] = []
         if (ogeResponse.ok) {
@@ -54,7 +51,6 @@ export default defineNuxtConfig({
           }))
         }
 
-        // 3. Запрашиваем новости
         const newsResponse = await fetch(`${API_URL}/api/news/`)
         let newsUrls: any[] = []
         if (newsResponse.ok) {
@@ -67,9 +63,7 @@ export default defineNuxtConfig({
           }))
         }
 
-        // Объединяем всё
         return [...taskUrls, ...ogeUrls, ...newsUrls]
-
       } catch (error) {
         console.error('ОШИБКА SITEMAP:', error)
         return []
@@ -77,21 +71,19 @@ export default defineNuxtConfig({
     }
   },
 
-  // Закрываем служебные страницы от индексации
+  // --- ROUTE RULES ---
   routeRules: {
     '/admin/**': { robots: 'noindex, nofollow' },
-    '/api/**': { robots: 'noindex, nofollow' },
+    // Проксируем /api на Django для SSR-запросов Nuxt
+    '/api/**': { proxy: 'http://127.0.0.1:8000/api/**' },
   },
 
-  // НАСТРОЙКИ API ДЛЯ ФРОНТЕНДА
+  // --- RUNTIME CONFIG ---
   runtimeConfig: {
     public: {
-      // В production запросы идут на тот же домен через Nginx (/api/...),
-      // В development — напрямую на локальный Django.
-      // apiBase = '' — потому что в коде страниц уже есть '/api/...'
-      apiBase: process.env.NODE_ENV === 'production'
-        ? ''
-        : 'http://127.0.0.1:8000'
+      // Пусто в production → запросы идут на /api/... через proxy/nginx.
+      // В dev можно задать NUXT_PUBLIC_API_BASE=http://127.0.0.1:8000
+      apiBase: process.env.NUXT_PUBLIC_API_BASE || ''
     },
   }
 })
