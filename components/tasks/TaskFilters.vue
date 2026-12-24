@@ -36,7 +36,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 
 const emit = defineEmits(['apply'])
 const config = useRuntimeConfig()
@@ -49,7 +49,7 @@ const localFilters = ref({
 })
 
 // Загружаем доступные фильтры с бэкенда
-const { data: filtersData } = await useFetch(`${config.public.apiBase}/filters/`)
+const { data: filtersData } = await useFetch(`${config.public.apiBase}/api/filters/`)
 
 // Если данные пришли, берем их, иначе ставим пустые массивы (чтобы не было ошибки)
 const options = computed(() => {
